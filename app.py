@@ -34,6 +34,16 @@ st.markdown("""
     .badge-high { background-color: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
     .badge-medium { background-color: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
     .badge-low { background-color: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 600 !important;
+    }
+    .stButton > button[kind="primary"]:hover {
+        opacity: 0.92 !important;
+        color: #ffffff !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
