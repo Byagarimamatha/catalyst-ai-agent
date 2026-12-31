@@ -1,6 +1,5 @@
 import streamlit as st
 import json
-import pandas as pd
 from datetime import datetime
 from jd_parser import parse_jd_simple
 from matcher import calculate_match_score
@@ -25,6 +24,7 @@ st.markdown("""
     }
     .candidate-card {
         background: white;
+        color: #1f2937;
         padding: 1.5rem;
         border-radius: 1rem;
         margin-bottom: 1rem;
@@ -46,10 +46,16 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Sidebar
+try:
+    with open("candidates.json", "r", encoding="utf-8") as _f:
+        _candidate_count = len(json.load(_f).get("candidates", []))
+except Exception:
+    _candidate_count = 0
+
 with st.sidebar:
     st.markdown("### ⚙️ System Status")
     st.success("✅ Agent Ready")
-    st.info("🎯 6 Candidates Available")
+    st.info(f"🎯 {_candidate_count} Candidates Available")
     st.info("🔍 Smart Matching Active")
     st.markdown("---")
     st.caption(f"Session: {datetime.now().strftime('%H:%M:%S')}")
