@@ -1,5 +1,4 @@
 from typing import Dict, List
-import numpy as np
 
 def calculate_match_score(candidate: Dict, jd_requirements: Dict) -> Dict:
     """

@@ -1,6 +1,5 @@
 import streamlit as st
 import json
-import pandas as pd
 from datetime import datetime
 from jd_parser import parse_jd_simple
 from matcher import calculate_match_score
@@ -15,16 +14,30 @@ st.set_page_config(
 # Custom CSS
 st.markdown("""
 <style>
+    .block-container {
+        max-width: 1180px;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
     .gradient-header {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
+        padding: clamp(1.25rem, 3vw, 2rem);
         border-radius: 1rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
         color: white;
         text-align: center;
     }
+    .gradient-header h1 {
+        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        margin-bottom: 0.35rem;
+    }
+    .gradient-header h3 {
+        font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+        font-weight: 400;
+    }
     .candidate-card {
         background: white;
+        color: #1f2937;
         padding: 1.5rem;
         border-radius: 1rem;
         margin-bottom: 1rem;
@@ -34,6 +47,16 @@ st.markdown("""
     .badge-high { background-color: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
     .badge-medium { background-color: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
     .badge-low { background-color: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.8rem; }
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 600 !important;
+    }
+    .stButton > button[kind="primary"]:hover {
+        opacity: 0.92 !important;
+        color: #ffffff !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -46,10 +69,16 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Sidebar
+try:
+    with open("candidates.json", "r", encoding="utf-8") as _f:
+        _candidate_count = len(json.load(_f).get("candidates", []))
+except Exception:
+    _candidate_count = 0
+
 with st.sidebar:
     st.markdown("### ⚙️ System Status")
     st.success("✅ Agent Ready")
-    st.info("🎯 6 Candidates Available")
+    st.info(f"🎯 {_candidate_count} Candidates Available")
     st.info("🔍 Smart Matching Active")
     st.markdown("---")
     st.caption(f"Session: {datetime.now().strftime('%H:%M:%S')}")
