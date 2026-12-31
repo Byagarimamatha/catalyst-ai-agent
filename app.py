@@ -14,13 +14,26 @@ st.set_page_config(
 # Custom CSS
 st.markdown("""
 <style>
+    .block-container {
+        max-width: 1180px;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
     .gradient-header {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
+        padding: clamp(1.25rem, 3vw, 2rem);
         border-radius: 1rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
         color: white;
         text-align: center;
+    }
+    .gradient-header h1 {
+        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        margin-bottom: 0.35rem;
+    }
+    .gradient-header h3 {
+        font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+        font-weight: 400;
     }
     .candidate-card {
         background: white;
